@@ -14,6 +14,7 @@ qt_add_executable(Lab4
     ccircle.h
     cstorage.h
     crectangle.h
+    cscene.h
 )
 
 target_link_libraries(Lab4

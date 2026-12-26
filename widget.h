@@ -2,8 +2,7 @@
 #define WIDGET_H
 
 #include <QWidget>
-#include "cshape.h"
-#include "cstorage.h"
+#include "cscene.h"
 
 #include <memory>
 
@@ -25,7 +24,7 @@ protected:
 
 
 private:
-    CStorage<std::unique_ptr<CShape>> shapes_;
+    CScene scene_;
     Tool tool_ = Tool::Select;
 
 
