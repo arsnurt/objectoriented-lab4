@@ -19,14 +19,38 @@ void Widget::mousePressEvent(QMouseEvent* event)
         return;
     }
 
-    shapes_.add(std::make_unique<CCircle>(event->position(), 30.0));
+    const QPointF click = event->position();
+    CShape* hit = nullptr;
+
+    for (std::size_t n = shapes_.size(); n > 0; --n) {
+        CShape* figure = shapes_.at(n - 1).get();
+        if (figure->contains(click)) {
+            hit = figure;
+            break;
+        }
+    }
+
+    for (std::size_t i = 0; i < shapes_.size(); ++i) {
+        auto& figure = shapes_.at(i);
+        figure->setSelected(figure.get() == hit);
+    }
+
+    if (!hit) {
+        shapes_.add(std::make_unique<CCircle>(click, 30.0));
+    }
+
     update();
+
 }
 
 void Widget::paintEvent(QPaintEvent*)
 {
     QPainter painter(this);
-    painter.setPen(Qt::red);
+    for (std::size_t i = 0; i < shapes_.size(); ++i) {
+        const auto& figure = shapes_.at(i);
+        painter.setPen(figure->isSelected() ? Qt::blue : Qt::red);
+        figure->draw(painter);
+    }
 
     for (std::size_t i = 0; i < shapes_.size(); ++i) {
         shapes_.at(i)->draw(painter);

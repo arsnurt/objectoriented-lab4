@@ -19,6 +19,13 @@ public:
     {
         painter.drawEllipse(center_, radius_, radius_);
     }
+    bool contains(const QPointF& point) const override
+    {
+        const qreal dx = point.x() - center_.x();
+        const qreal dy = point.y() - center_.y();
+
+        return dx * dx + dy * dy <= radius_ * radius_;
+    }
 
 private:
     QPointF center_;
