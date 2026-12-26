@@ -50,17 +50,33 @@ void Widget::paintEvent(QPaintEvent*)
 
 void Widget::keyPressEvent(QKeyEvent* event)
 {
-    if (event->key() != Qt::Key_Delete &&
-        event->key() != Qt::Key_Backspace) {
+    if (event->key() == Qt::Key_Delete || event->key() == Qt::Key_Backspace) {
+        scene_.removeSelected();
+        refreshCanvas();
+        event->accept();
+        return;
+    }
+
+    constexpr qreal step = 5.0;
+    QPointF delta;
+
+    switch (event->key()) {
+    case Qt::Key_Left:  delta = QPointF{-step, 0.0}; break;
+    case Qt::Key_Right: delta = QPointF{step, 0.0};  break;
+    case Qt::Key_Up:    delta = QPointF{0.0, -step}; break;
+    case Qt::Key_Down:  delta = QPointF{0.0, step};  break;
+    default:
         QWidget::keyPressEvent(event);
         return;
     }
 
-    scene_.removeSelected();
+    if (scene_.moveSelected(delta, QRectF{rect()})) {
+        refreshCanvas();
+    }
 
-    refreshCanvas();
     event->accept();
 }
+
 
 void Widget::refreshCanvas()
 {

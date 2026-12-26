@@ -15,6 +15,11 @@ public:
     bool isSelected() const { return selected_; }
     void setSelected(bool selected) { selected_ = selected; }
     const QRectF& bounds() const { return bounds_; }
+    void translate(const QPointF& delta)
+    {
+        bounds_.translate(delta);
+    }
+
 
     static QRectF withOutlineMargin(const QRectF& bounds)
     {

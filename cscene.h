@@ -67,6 +67,36 @@ public:
         return QSize{qCeil(right), qCeil(bottom)};
     }
 
+    bool moveSelected(const QPointF& delta, const QRectF& workspace)
+    {
+        bool hasSelection = false;
+
+        for (std::size_t i = 0; i < size(); ++i) {
+            const CShape& shape = at(i);
+            if (!shape.isSelected()) {
+                continue;
+            }
+
+            hasSelection = true;
+            const QRectF candidate = shape.bounds().translated(delta);
+            if (!CShape::fitsInside(candidate, workspace)) {
+                return false;
+            }
+        }
+
+        if (!hasSelection) {
+            return false;
+        }
+
+        for (std::size_t i = 0; i < size(); ++i) {
+            auto& shape = shapes_.at(i);
+            if (shape->isSelected()) {
+                shape->translate(delta);
+            }
+        }
+
+        return true;
+    }
 
 private:
     CShape* findTopmost(const QPointF& point)
