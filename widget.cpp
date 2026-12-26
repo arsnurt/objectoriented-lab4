@@ -46,13 +46,11 @@ void Widget::mousePressEvent(QMouseEvent* event)
 void Widget::paintEvent(QPaintEvent*)
 {
     QPainter painter(this);
+
     for (std::size_t i = 0; i < shapes_.size(); ++i) {
         const auto& figure = shapes_.at(i);
         painter.setPen(figure->isSelected() ? Qt::blue : Qt::red);
         figure->draw(painter);
     }
-
-    for (std::size_t i = 0; i < shapes_.size(); ++i) {
-        shapes_.at(i)->draw(painter);
-    }
 }
+
