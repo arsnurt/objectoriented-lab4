@@ -16,6 +16,8 @@ public:
     ~Widget() override;
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+
 private:
     CStorage<std::unique_ptr<CShape>> shapes_;
 
