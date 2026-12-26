@@ -22,6 +22,17 @@ void Widget::mousePressEvent(QMouseEvent* event)
     }
 
     const QPointF click = event->position();
+    if (tool_ != Tool::Select) {
+        if (tool_ == Tool::Circle) {
+            shapes_.add(std::make_unique<CCircle>(click, 30.0));
+        } else {
+            shapes_.add(std::make_unique<CRectangle>(click, 90.0, 50.0));
+        }
+
+        update();
+        return;
+    }
+
     CShape* hit = nullptr;
 
     for (std::size_t n = shapes_.size(); n > 0; --n) {
@@ -43,14 +54,6 @@ void Widget::mousePressEvent(QMouseEvent* event)
     for (std::size_t i = 0; i < shapes_.size(); ++i) {
         auto& figure = shapes_.at(i);
         figure->setSelected(figure.get() == hit);
-    }
-
-    if (!hit) {
-        if (event->modifiers().testFlag(Qt::ShiftModifier)) {
-            shapes_.add(std::make_unique<CRectangle>(click, 90.0, 50.0));
-        } else {
-            shapes_.add(std::make_unique<CCircle>(click, 30.0));
-        }
     }
 
     update();

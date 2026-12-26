@@ -13,6 +13,10 @@ class Widget : public QWidget
 
 public:
     explicit Widget(QWidget *parent = nullptr);
+    enum class Tool { Select, Circle, Rectangle };
+
+    void setTool(Tool tool) { tool_ = tool; }
+
     ~Widget() override;
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -22,6 +26,8 @@ protected:
 
 private:
     CStorage<std::unique_ptr<CShape>> shapes_;
+    Tool tool_ = Tool::Select;
+
 
 };
 #endif // WIDGET_H
