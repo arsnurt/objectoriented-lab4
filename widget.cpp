@@ -22,14 +22,15 @@ void Widget::mousePressEvent(QMouseEvent* event)
     }
 
     const QPointF click = event->position();
+    const QRectF workspace{rect()};
 
     if (tool_ == Tool::Select) {
         const bool extend = event->modifiers().testFlag(Qt::ControlModifier);
         scene_.selectAt(click, extend);
     } else if (tool_ == Tool::Circle) {
-        scene_.add(std::make_unique<CCircle>(click, 30.0));
+        scene_.add(std::make_unique<CCircle>(click, 30.0), workspace);
     } else {
-        scene_.add(std::make_unique<CRectangle>(click, 90.0, 50.0));
+        scene_.add(std::make_unique<CRectangle>(click, 90.0, 50.0), workspace);
     }
 
     update();

@@ -12,9 +12,11 @@
 class CScene
 {
 public:
-    void add(std::unique_ptr<CShape> shape)
+    void add(std::unique_ptr<CShape> shape, const QRectF& workspace)
     {
-        shapes_.add(std::move(shape));
+        if (CShape::fitsInside(shape->bounds(), workspace)) {
+            shapes_.add(std::move(shape));
+        }
     }
 
     std::size_t size() const { return shapes_.size(); }

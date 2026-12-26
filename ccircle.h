@@ -11,25 +11,25 @@ class CCircle : public CShape
 {
 public:
     CCircle(QPointF center, qreal radius)
-        : center_(center), radius_(radius)
+        : CShape(QRectF{center.x() - radius, center.y() - radius,
+                        2.0 * radius, 2.0 * radius})
     {
     }
 
     void draw(QPainter& painter) const override
     {
-        painter.drawEllipse(center_, radius_, radius_);
+        painter.drawEllipse(bounds());
     }
+
     bool contains(const QPointF& point) const override
     {
-        const qreal dx = point.x() - center_.x();
-        const qreal dy = point.y() - center_.y();
+        const QPointF delta = point - bounds().center();
+        const qreal radius = bounds().width() / 2.0;
 
-        return dx * dx + dy * dy <= radius_ * radius_;
+        return delta.x() * delta.x() + delta.y() * delta.y()
+               <= radius * radius;
     }
-
-private:
-    QPointF center_;
-    qreal radius_;
 };
+
 
 #endif // CCIRCLE_H
