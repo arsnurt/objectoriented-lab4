@@ -3,7 +3,7 @@
 #include "crectangle.h"
 #include <QMouseEvent>
 #include <QPainter>
-
+#include <QKeyEvent>
 Widget::Widget(QWidget* parent)
     : QWidget(parent)
 {
@@ -53,6 +53,21 @@ void Widget::keyPressEvent(QKeyEvent* event)
     if (event->key() == Qt::Key_Delete || event->key() == Qt::Key_Backspace) {
         scene_.removeSelected();
         refreshCanvas();
+        event->accept();
+        return;
+    }
+
+    const int key = event->key();
+    if (key == Qt::Key_Plus || key == Qt::Key_Equal || key == Qt::Key_Minus) {
+        constexpr qreal scaleStep = 1.1;
+        const qreal factor = (key == Qt::Key_Minus)
+                                 ? 1.0 / scaleStep
+                                 : scaleStep;
+
+        if (scene_.scaleSelected(factor, QRectF{rect()})) {
+            refreshCanvas();
+        }
+
         event->accept();
         return;
     }

@@ -69,6 +69,27 @@ public:
 
     bool moveSelected(const QPointF& delta, const QRectF& workspace)
     {
+        return changeSelectedBounds(workspace, [&](const QRectF& bounds) {
+            return bounds.translated(delta);
+        });
+    }
+
+    bool scaleSelected(qreal factor, const QRectF& workspace)
+    {
+        return changeSelectedBounds(workspace, [factor](const QRectF& bounds) {
+            QRectF candidate(0.0, 0.0,
+                             bounds.width() * factor,
+                             bounds.height() * factor);
+            candidate.moveCenter(bounds.center());
+            return candidate;
+        });
+    }
+
+private:
+    template <typename Transform>
+    bool changeSelectedBounds(const QRectF& workspace, Transform transform)
+    {
+        constexpr qreal minimumExtent = 8.0;
         bool hasSelection = false;
 
         for (std::size_t i = 0; i < size(); ++i) {
@@ -78,8 +99,11 @@ public:
             }
 
             hasSelection = true;
-            const QRectF candidate = shape.bounds().translated(delta);
-            if (!CShape::fitsInside(candidate, workspace)) {
+            const QRectF candidate = transform(shape.bounds());
+
+            if (candidate.width() < minimumExtent ||
+                candidate.height() < minimumExtent ||
+                !CShape::fitsInside(candidate, workspace)) {
                 return false;
             }
         }
@@ -91,14 +115,13 @@ public:
         for (std::size_t i = 0; i < size(); ++i) {
             auto& shape = shapes_.at(i);
             if (shape->isSelected()) {
-                shape->translate(delta);
+                shape->setBounds(transform(shape->bounds()));
             }
         }
 
         return true;
     }
 
-private:
     CShape* findTopmost(const QPointF& point)
     {
         for (std::size_t n = shapes_.size(); n > 0; --n) {
