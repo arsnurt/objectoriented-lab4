@@ -7,6 +7,7 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QToolBar>
+#include <QKeySequence>
 
 int main(int argc, char* argv[])
 {
@@ -41,6 +42,12 @@ int main(int argc, char* argv[])
     addTool(QStringLiteral("Выбор"), Widget::Tool::Select)->setChecked(true);
     addTool(QStringLiteral("Круг"), Widget::Tool::Circle);
     addTool(QStringLiteral("Прямоугольник"), Widget::Tool::Rectangle);
+    auto* editMenu = window.menuBar()->addMenu(QStringLiteral("Правка"));
+    auto* colorAction = editMenu->addAction(QStringLiteral("Цвет выделенных…"));
+    colorAction->setShortcut(QKeySequence(Qt::Key_C));
+
+    QObject::connect(colorAction, &QAction::triggered,
+                     canvas, &Widget::chooseColor);
 
     window.show();
     return app.exec();

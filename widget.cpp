@@ -4,6 +4,8 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QKeyEvent>
+#include <QColorDialog>
+#include <QPen>
 Widget::Widget(QWidget* parent)
     : QWidget(parent)
 {
@@ -43,7 +45,9 @@ void Widget::paintEvent(QPaintEvent*)
 
     for (std::size_t i = 0; i < scene_.size(); ++i) {
         const CShape& shape = scene_.at(i);
-        painter.setPen(shape.isSelected() ? Qt::blue : Qt::red);
+        QPen pen(shape.color());
+        pen.setStyle(shape.isSelected() ? Qt::DashLine : Qt::SolidLine);
+        painter.setPen(pen);
         shape.draw(painter);
     }
 }
@@ -97,6 +101,21 @@ void Widget::refreshCanvas()
 {
     setMinimumSize(scene_.minimumCanvasSize());
     update();
+}
+void Widget::chooseColor()
+{
+    const QColor initial = scene_.selectedColor();
+    if (!initial.isValid()) {
+        return;
+    }
+
+    const QColor color = QColorDialog::getColor(
+        initial, this, QStringLiteral("Цвет выделенных фигур"));
+
+    if (color.isValid()) {
+        scene_.setSelectedColor(color);
+        update();
+    }
 }
 
 

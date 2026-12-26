@@ -2,6 +2,7 @@
 #define CSHAPE_H
 #pragma once
 #include <QRectF>
+#include <QColor>
 class QPainter;
 class QPointF;
 
@@ -33,6 +34,8 @@ public:
         return candidate.isValid() && workspace.isValid()
         && workspace.contains(withOutlineMargin(candidate));
     }
+    const QColor& color() const { return color_; }
+    void setColor(const QColor& color) { color_ = color; }
 
 
 protected:
@@ -42,6 +45,8 @@ protected:
 private:
     bool selected_ = false;
     QRectF bounds_;
+    QColor color_{Qt::red};
+
 };
 
 #endif // CSHAPE_H

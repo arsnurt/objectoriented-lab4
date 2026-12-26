@@ -15,7 +15,7 @@ public:
     enum class Tool { Select, Circle, Rectangle };
 
     void setTool(Tool tool) { tool_ = tool; }
-
+    void chooseColor();
     ~Widget() override;
 protected:
     void paintEvent(QPaintEvent* event) override;

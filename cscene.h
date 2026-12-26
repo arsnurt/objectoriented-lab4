@@ -52,6 +52,25 @@ public:
             return shape->isSelected();
         });
     }
+    QColor selectedColor() const
+    {
+        for (std::size_t i = 0; i < size(); ++i) {
+            if (at(i).isSelected()) {
+                return at(i).color();
+            }
+        }
+        return {};
+    }
+
+    void setSelectedColor(const QColor& color)
+    {
+        for (std::size_t i = 0; i < size(); ++i) {
+            auto& shape = shapes_.at(i);
+            if (shape->isSelected()) {
+                shape->setColor(color);
+            }
+        }
+    }
 
     QSize minimumCanvasSize() const
     {
