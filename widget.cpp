@@ -1,6 +1,6 @@
 #include "widget.h"
 #include "ccircle.h"
-
+#include "crectangle.h"
 #include <QMouseEvent>
 #include <QPainter>
 
@@ -46,7 +46,11 @@ void Widget::mousePressEvent(QMouseEvent* event)
     }
 
     if (!hit) {
-        shapes_.add(std::make_unique<CCircle>(click, 30.0));
+        if (event->modifiers().testFlag(Qt::ShiftModifier)) {
+            shapes_.add(std::make_unique<CRectangle>(click, 90.0, 50.0));
+        } else {
+            shapes_.add(std::make_unique<CCircle>(click, 30.0));
+        }
     }
 
     update();
