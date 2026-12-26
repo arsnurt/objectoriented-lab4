@@ -30,6 +30,14 @@ void Widget::mousePressEvent(QMouseEvent* event)
         }
     }
 
+    if (event->modifiers().testFlag(Qt::ControlModifier)) {
+        if (hit) {
+            hit->setSelected(!hit->isSelected());
+            update();
+        }
+        return;
+    }
+
     for (std::size_t i = 0; i < shapes_.size(); ++i) {
         auto& figure = shapes_.at(i);
         figure->setSelected(figure.get() == hit);
