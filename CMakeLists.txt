@@ -12,6 +12,7 @@ qt_add_executable(Lab4
     widget.h
     cshape.h
     ccircle.h
+    cstorage.h
 )
 
 target_link_libraries(Lab4

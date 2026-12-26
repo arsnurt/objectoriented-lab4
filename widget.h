@@ -2,6 +2,10 @@
 #define WIDGET_H
 
 #include <QWidget>
+#include "cshape.h"
+#include "cstorage.h"
+
+#include <memory>
 
 class Widget : public QWidget
 {
@@ -12,6 +16,8 @@ public:
     ~Widget() override;
 protected:
     void paintEvent(QPaintEvent* event) override;
+private:
+    CStorage<std::unique_ptr<CShape>> shapes_;
 
 };
 #endif // WIDGET_H
