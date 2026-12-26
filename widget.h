@@ -27,6 +27,8 @@ private:
     CScene scene_;
     Tool tool_ = Tool::Select;
 
+    void refreshCanvas();
+
 
 };
 #endif // WIDGET_H

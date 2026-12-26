@@ -8,6 +8,9 @@
 #include <cstddef>
 #include <memory>
 #include <utility>
+#include <QSize>
+#include <QtMath>
+#include <algorithm>
 
 class CScene
 {
@@ -49,6 +52,21 @@ public:
             return shape->isSelected();
         });
     }
+
+    QSize minimumCanvasSize() const
+    {
+        qreal right = 0.0;
+        qreal bottom = 0.0;
+
+        for (std::size_t i = 0; i < size(); ++i) {
+            const QRectF bounds = CShape::withOutlineMargin(at(i).bounds());
+            right = std::max(right, bounds.right());
+            bottom = std::max(bottom, bounds.bottom());
+        }
+
+        return QSize{qCeil(right), qCeil(bottom)};
+    }
+
 
 private:
     CShape* findTopmost(const QPointF& point)

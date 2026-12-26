@@ -16,12 +16,18 @@ public:
     void setSelected(bool selected) { selected_ = selected; }
     const QRectF& bounds() const { return bounds_; }
 
+    static QRectF withOutlineMargin(const QRectF& bounds)
+    {
+        constexpr qreal margin = 1.0;
+        return bounds.adjusted(-margin, -margin, margin, margin);
+    }
+
     static bool fitsInside(const QRectF& candidate, const QRectF& workspace)
     {
-        const QRectF inner = workspace.adjusted(1.0, 1.0, -1.0, -1.0);
-        return candidate.isValid() && inner.isValid()
-               && inner.contains(candidate);
+        return candidate.isValid() && workspace.isValid()
+        && workspace.contains(withOutlineMargin(candidate));
     }
+
 
 protected:
     explicit CShape(const QRectF& bounds) : bounds_(bounds) {}

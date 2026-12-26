@@ -33,7 +33,7 @@ void Widget::mousePressEvent(QMouseEvent* event)
         scene_.add(std::make_unique<CRectangle>(click, 90.0, 50.0), workspace);
     }
 
-    update();
+    refreshCanvas();
 }
 
 
@@ -58,7 +58,14 @@ void Widget::keyPressEvent(QKeyEvent* event)
 
     scene_.removeSelected();
 
-    update();
+    refreshCanvas();
     event->accept();
 }
+
+void Widget::refreshCanvas()
+{
+    setMinimumSize(scene_.minimumCanvasSize());
+    update();
+}
+
 
