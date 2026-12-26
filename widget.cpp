@@ -8,6 +8,8 @@ Widget::Widget(QWidget* parent)
     : QWidget(parent)
 {
     resize(640, 480);
+    setFocusPolicy(Qt::StrongFocus);
+
 }
 
 Widget::~Widget() = default;
@@ -60,5 +62,21 @@ void Widget::paintEvent(QPaintEvent*)
         painter.setPen(figure->isSelected() ? Qt::blue : Qt::red);
         figure->draw(painter);
     }
+}
+
+void Widget::keyPressEvent(QKeyEvent* event)
+{
+    if (event->key() != Qt::Key_Delete &&
+        event->key() != Qt::Key_Backspace) {
+        QWidget::keyPressEvent(event);
+        return;
+    }
+
+    shapes_.removeIf([](const auto& figure) {
+        return figure->isSelected();
+    });
+
+    update();
+    event->accept();
 }
 
