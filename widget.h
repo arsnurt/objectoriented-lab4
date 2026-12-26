@@ -10,5 +10,8 @@ class Widget : public QWidget
 public:
     explicit Widget(QWidget *parent = nullptr);
     ~Widget() override;
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
 };
 #endif // WIDGET_H
